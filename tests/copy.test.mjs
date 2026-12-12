@@ -128,6 +128,8 @@ test('the chapters are all there, in reading order', () => {
 test('every project is named, in order', () => {
   const names = [...NEW.matchAll(/<h3[^>]*class="case-name"[^>]*>([\s\S]*?)<\/h3>/g)].map((m) => normalise(m[1]));
   assert.deepEqual(names, [
+    'Route 7 Racer',
+    'Fairfield County Apartment Builder',
     'Pixel Jam',
     'Camp Counselor Nights',
     'Prom Night Loop 1986',

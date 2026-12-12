@@ -432,9 +432,13 @@ html.h .case-media img { max-height: 70vh; width: auto; margin: auto; }
 html.h .case-media-stack img { max-height: 37vh; }
 html.h .case-media-logo { height: 60vh; }
 html.h .games { width: 64vw; grid-template-rows: auto auto auto 1fr; gap: 18px; padding-right: 7vw; }
-html.h .games .chapter { margin-bottom: 4vh; }
-html.h .gm-name { font-size: clamp(36px, 7vh, 72px); }
-html.h .gm-link { padding: 1.6vh 0; }
+html.h .games .chapter { margin-bottom: 3vh; }
+/* Six names have to share one screen height with the statement above them. */
+html.h .games-statement { font-size: clamp(24px, min(3vw, 4.4vh), 40px); }
+html.h .gm-name { font-size: clamp(32px, 5.4vh, 64px); }
+html.h .gm-link { padding: 1.1vh 0; }
+/* A name too long for the text column at full size: Fairfield County Apartment Builder. */
+html.h .case-long .case-name { font-size: clamp(40px, 6.4vh, 72px); }
 html.h .case-media-phones { max-width: none; justify-self: center; }
 html.h .case-media-phones img { max-height: 76vh; width: auto; }
 html.h .case-media-placard { height: 64vh; }
