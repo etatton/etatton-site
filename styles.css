@@ -175,7 +175,10 @@ button, input, textarea { font: inherit; color: inherit; }
 }
 .intro-body { display: grid; gap: 22px; align-content: start; }
 .intro-statement { font-size: clamp(26px, 2.9vw, 42px); line-height: 1.22; letter-spacing: -0.02em; max-width: 21em; }
-.intro-quote { font-size: 14px; text-transform: uppercase; letter-spacing: .02em; line-height: 1.4; }
+.intro-links {
+  display: flex; flex-wrap: wrap; gap: 0 24px;
+  font-size: 14px; text-transform: uppercase; letter-spacing: .02em; line-height: 1.4;
+}
 .intro-portrait { max-width: 420px; }
 .intro-portrait img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; filter: grayscale(1) contrast(1.05); }
 .intro-aside { color: var(--fg-2); max-width: 22em; }
@@ -197,7 +200,7 @@ button, input, textarea { font: inherit; color: inherit; }
 }
 .tile { width: 100%; height: 100%; object-fit: cover; background: var(--stone); }
 
-/* ── Chapter II · Index ──────────────────────────────────────────────── */
+/* ── Chapter III · Projects ──────────────────────────────────────────── */
 .index { padding: calc(var(--bar) + 48px) var(--pad) var(--pad); display: grid; gap: 28px; align-content: start; }
 .ix-list { border-top: 1px solid var(--rule); }
 .ix-link {
@@ -255,7 +258,7 @@ button, input, textarea { font: inherit; color: inherit; }
 .ledger-item h4 { font: 400 clamp(32px, 3vw, 44px)/1 var(--serif); text-transform: uppercase; }
 .no-link { font-size: 14px; text-transform: uppercase; letter-spacing: .02em; color: var(--fg-2); }
 
-/* ── Chapter III · What I do ─────────────────────────────────────────── */
+/* ── Chapter IV · How I work ─────────────────────────────────────────── */
 .what { padding: calc(var(--bar) + 48px) 0 0; }
 .what-head { padding: 0 var(--pad) 40px; display: grid; gap: 20px; }
 .what-statement { font-size: clamp(28px, 3vw, 44px); line-height: 1.18; letter-spacing: -0.02em; max-width: 18em; }
@@ -276,7 +279,7 @@ button, input, textarea { font: inherit; color: inherit; }
 .col-num { font: 400 clamp(72px, 9vw, 128px)/.85 var(--serif); }
 .col-name { font: 400 clamp(36px, 3.4vw, 50px)/.95 var(--serif); text-transform: uppercase; }
 
-/* ── Chapter IV · About ──────────────────────────────────────────────── */
+/* ── Chapter V · Career ──────────────────────────────────────────────── */
 .about { padding: calc(var(--bar) + 48px) var(--pad) var(--pad); display: grid; gap: 32px; }
 .about-text { display: grid; gap: 16px; max-width: 36em; }
 .pullquote p { font: italic 400 clamp(34px, 3.6vw, 56px)/1.05 var(--serif); max-width: 14em; }
@@ -285,7 +288,7 @@ button, input, textarea { font: inherit; color: inherit; }
 .fact dt { font-size: 14px; text-transform: uppercase; letter-spacing: .03em; color: var(--fg-2); }
 .fact dd { display: flex; flex-wrap: wrap; gap: 0 20px; }
 
-/* ── Chapter V · Contact ─────────────────────────────────────────────── */
+/* ── Chapter VI · Contact ────────────────────────────────────────────── */
 .contact { padding: calc(var(--bar) + 48px) var(--pad) var(--pad); display: grid; gap: 36px; }
 .contact-intro { display: grid; gap: 18px; align-content: start; max-width: 32em; }
 .contact-title { font: 400 clamp(72px, 10vw, 150px)/.85 var(--serif); text-transform: uppercase; }
@@ -380,7 +383,7 @@ html.h .panel {
 
 /* Cover: the name runs off the page on purpose as you scroll. */
 html.h .cover { grid-template-columns: 1.5fr 1fr; grid-template-rows: 1fr auto; padding-top: 52px; }
-html.h .cover-name { font-size: 30vh; grid-column: 1; grid-row: 1; white-space: nowrap; }
+html.h .cover-name { font-size: min(30vh, 24vw); grid-column: 1; grid-row: 1; white-space: nowrap; }
 html.h .cover-lede { grid-column: 2; grid-row: 1; align-self: start; padding-top: 4vh; font-size: clamp(22px, 1.75vw, 30px); }
 html.h .cover-foot { grid-column: 1 / -1; grid-row: 2; display: grid; grid-template-columns: 1fr 1fr 1fr; }
 html.h .cover-name .line { will-change: transform; }
@@ -411,7 +414,8 @@ html.h .tile:not(.tile-centre) { filter: blur(var(--blur, 0px)); }
 
 html.h .index { width: 64vw; grid-template-rows: auto auto 1fr auto; gap: 18px; padding-right: 7vw; }
 html.h .index .chapter { margin-bottom: 4vh; }
-html.h .ix-name { font-size: clamp(40px, 8.4vh, 84px); }
+/* Leave room for the category beside each title in the fixed-height index. */
+html.h .ix-name { font-size: clamp(40px, min(8.4vh, 4.6vw), 84px); }
 html.h .ix-link { padding: 1.6vh 0; }
 html.h .ix-preview {
   display: block; position: absolute; z-index: 5; left: 0; top: 0; width: 26vw; aspect-ratio: 16 / 10;
@@ -468,6 +472,14 @@ html.h .contact-title { font-size: 19vh; }
 html.h .contact-form-col { align-self: end; }
 html.h .field { margin-bottom: 1.6vh; }
 html.h .field textarea { min-height: 14vh; }
+
+/* Keep links and the footer in view on short laptop screens. */
+@media (max-height: 800px) {
+  html.h .case, html.h .ledger, html.h .index, html.h .contact { padding-block: 4vh; }
+}
+@media (max-height: 700px) {
+  html.h .contact-title { font-size: min(19vh, 9vw); }
+}
 
 /* ── Motion off: no transitions, no scaling, nothing that moves by itself. */
 @media (prefers-reduced-motion: reduce) {

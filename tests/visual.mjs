@@ -161,6 +161,26 @@ try {
     await page.close();
   }
 
+  // The horizontal panels hide overflow. A long title can push a link below
+  // the fold without changing the document's scrollWidth.
+  {
+    const page = await browser.newPage();
+    await settle(page);
+    for (const [width, height] of [[1024, 600], [1024, 960], [1280, 900], [1366, 768], [1600, 1000]]) {
+      await page.setViewportSize({ width, height });
+      const clipped = await page.evaluate(async () => {
+        await document.fonts.ready;
+        await new Promise(requestAnimationFrame);
+        if (!document.documentElement.classList.contains('h')) return ['folio disabled'];
+        return [...document.querySelectorAll('.panel:not(.work)')]
+          .filter((panel) => panel.scrollHeight > panel.clientHeight + 1 || panel.scrollWidth > panel.clientWidth + 1)
+          .map((panel) => panel.id);
+      });
+      record(`folio: copy fits @${width}×${height}`, !clipped.length, clipped.join(', '));
+    }
+    await page.close();
+  }
+
   /* ── The horizontal folio: on, scrolling sideways, zooming, navigable ── */
   {
     const page = await browser.newPage({ viewport: { width: 1600, height: 1000 } });
@@ -193,7 +213,7 @@ try {
     const stageX = await xOf('#work-stage');
     record('folio: the work stage stays pinned while it zooms', Math.abs(stageX - 84) <= 2, `stage at x=${stageX}`);
 
-    // Chapter II: hovering a name brings up its picture.
+    // Chapter III: hovering a name brings up its picture.
     await page.evaluate(() => { location.hash = ''; });
     await page.click('#menu-btn');
     await page.click('.menu-list a[href="#projects"]');

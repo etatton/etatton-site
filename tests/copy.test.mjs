@@ -134,11 +134,11 @@ test('every project is named, in order', () => {
     'Camp Counselor Nights',
     'Prom Night Loop 1986',
     'Off Road Challenge',
+    'ET3 Media',
     'The Norwalk Sound',
     'Nothing To See Here',
-    'ET3 Media',
     'ChewyDown Productions',
-    'Built for a few people',
+    'Private tools',
   ]);
   const privateNames = [...NEW.matchAll(/<h4>([\s\S]*?)<\/h4>/g)].map((m) => normalise(m[1]));
   assert.deepEqual(privateNames, ['FamilyBot', 'HealthIntel', 'Marketing Dashboard & Ad Sandbox']);
@@ -151,5 +151,11 @@ test('the three private projects carry no link, and say so', () => {
   const ledger = (NEW.match(/<article id="p-private"[\s\S]*?<\/article>/) || [''])[0];
   assert.ok(ledger, 'the private ledger is missing');
   assert.ok(!/<a\s/.test(ledger), 'the private ledger must not contain a link');
-  assert.equal((ledger.match(/class="no-link"/g) || []).length, 3, 'expected 3 "No link:" notes');
+  assert.equal((ledger.match(/class="no-link"/g) || []).length, 3, 'expected 3 access notes');
+});
+
+test('the game and project indexes follow the same order as their articles', () => {
+  const links = [...NEW.matchAll(/<a class="(?:gm|ix)-link" href="#([^"]+)"/g)].map((m) => m[1]);
+  const articles = [...NEW.matchAll(/<article id="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(links, articles);
 });

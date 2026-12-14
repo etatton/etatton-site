@@ -45,10 +45,10 @@ linked out. It is not the studio site (that is et3.media) and not a résumé.
   project repos — the voice can be edgier than before, the claims can't be bigger.
 - **Games come first.** They are Chapter II, ahead of the studio work, newest first. Route 7 Racer links to
   route7.et3.media and Fairfield County Apartment Builder to et3.media/apartmentbuilder/ (their repos'
-  production URLs); both describe the $2.99 full edition as "on the way" until its checkout is switched on.
+  production URLs). Each game page handles pricing and checkout details.
   Off Road Challenge is client work ET3 Media builds for the Northeast Land Rover Club ("Northeast", not
-  "New England") and links to nelrc.ai;
-  Camp Counselor Nights and Prom Night Loop 1986 carry a "No link yet" note until they have a public URL.
+  "New England") and links to nelrc.ai.
+  Camp Counselor Nights and Prom Night Loop 1986 show their release status until they have a public URL.
 - **Project imagery is public work only.** `assets/work/` holds client pieces ET3 Media already
   publishes on et3.media (resized WebP). Never add a picture with a private person's contact details
   (the business cards in et3.media's print folder are out for that reason) and never a screenshot of a
@@ -60,18 +60,18 @@ linked out. It is not the studio site (that is et3.media) and not a résumé.
 
 ```
 index.html               the one page, as a folio: .spine (fixed rail / top bar, menu, progress) · #menu ·
-                         main > .viewport > .track of panels: cover · Chapter I intro · Chapter II Games
+                         main > .viewport > .track of panels: cover · Chapter I Meet Ed · Chapter II Games
                          (list) + .cases of six game articles (#g-route7, #g-apartments, #g-pixeljam,
                          #g-camp, #g-prom, #g-nelrc) ·
-                         The work (pinned zoom) · Chapter III index (cursor previews) · .cases (one
-                         article per project, private three as one ledger) · Chapter IV what I do (hover
-                         columns) · Chapter V about · Chapter VI contact + footer. Inline head script sets html.js before paint
+                         Gallery (pinned zoom) · Chapter III Projects (cursor previews) · .cases (one
+                         article per project, private three as one ledger) · Chapter IV How I work (hover
+                         columns) · Chapter V Career · Chapter VI Say hello + footer. Inline head script sets html.js before paint
                          (failsafe removes it if main.js never runs)
 styles.css               @font-face, tokens + .theme-dark/-paper/-stone, the stacked layout, then every
                          html.h rule for the horizontal folio, reduced-motion and print blocks
 main.js                  year, Norwalk clock, menu, the folio engine (measure → sticky translateX with a
                          lerp, pinned work zoom, spine colour, progress, deep links, focus snap), Chapter
-                         II previews, contact form submit (fetch → success card; error keeps input +
+                         III previews, contact form submit (fetch → success card; error keeps input +
                          mailto fallback)
 assets/                  portrait, ET3 + ChewyDown logos, og.png (1200×630), the two feature JPEGs, fonts/
 assets/games/            real screens from the game repos (Pixel Jam promo shots, Camp Counselor
@@ -100,10 +100,10 @@ robots.txt · sitemap.xml
 
 | slot | file | size | notes |
 |---|---|---|---|
-| 01 The Norwalk Sound feature | `assets/feature-norwalk-sound.jpg` | 1600×1000 (16:10), JPEG q70 | in place — shot from Ed's box on 2026-09-14 with `tests/shoot-feature.mjs norwalk-sound https://thenorwalksound.com/` (the build sandbox cannot reach the live site, and the repo renders from a database that lives only on that box, so the tool runs there). Re-shoot the same way whenever the homepage should look fresher |
-| 02 Nothing To See Here feature | `assets/feature-nothing-to-see-here.jpg` | 1600×1000 (16:10) | in place; re-shoot with `tests/shoot-feature.mjs nothing-to-see-here https://nothingtosee.fyi/` when THE TAB moves far from $10.1M |
+| 02 The Norwalk Sound feature | `assets/feature-norwalk-sound.jpg` | 1600×1000 (16:10), JPEG q70 | in place — shot from Ed's box on 2026-09-14 with `tests/shoot-feature.mjs norwalk-sound https://thenorwalksound.com/` (the build sandbox cannot reach the live site, and the repo renders from a database that lives only on that box, so the tool runs there). Re-shoot the same way whenever the homepage should look fresher |
+| 03 Nothing To See Here feature | `assets/feature-nothing-to-see-here.jpg` | 1600×1000 (16:10) | in place; re-shoot with `tests/shoot-feature.mjs nothing-to-see-here https://nothingtosee.fyi/` when THE TAB moves far from $10.1M |
 | Hero portrait | `assets/edward-tatton.jpg` | ≥ 1200×1500 (4:5), JPEG | current file is 400×400 and is being cropped to 4:5; a larger original will sharpen it |
-| 03 ChewyDown artifact | `assets/chewydown-logo.png` | in place (288×142) | a 2× version (576×284) or an SVG would be crisper on retina |
+| 04 ChewyDown artifact | `assets/chewydown-logo.png` | in place (288×142) | a 2× version (576×284) or an SVG would be crisper on retina |
 | OG image | `assets/og.png` | 1200×630 | generated; regenerate if the name or dek changes |
 
 ## Everyday commands
