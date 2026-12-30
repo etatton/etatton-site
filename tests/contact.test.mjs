@@ -41,6 +41,15 @@ test('invalid JSON body → 400', async () => {
   assert.equal((await res.json()).error, 'Invalid request body.');
 });
 
+test('a JSON body with no fields → 400', async () => {
+  const m = mailer(200);
+  for (const raw of ['null', '""', '0', 'false']) {
+    const res = await onRequestPost({ request: postRequest(raw, { raw: true }), env: { MAILER: m.binding } });
+    assert.equal(res.status, 400, raw);
+  }
+  assert.equal(m.calls.length, 0);
+});
+
 test('honeypot filled → 200 ok:true and no mail sent', async () => {
   const m = mailer(200);
   const res = await onRequestPost({
