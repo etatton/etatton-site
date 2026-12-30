@@ -17,6 +17,8 @@ export async function onRequestPost({ request, env }) {
   } catch {
     return json({ error: "Invalid request body." }, 400);
   }
+  // `null` is valid JSON too, and has no fields to read.
+  if (!body) return json({ error: "Invalid request body." }, 400);
 
   // Honeypot: bots fill hidden fields. Return 200 so they don't retry.
   if (clean(body.company_website, 100)) return json({ ok: true });
